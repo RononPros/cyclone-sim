@@ -8,20 +8,23 @@ const CycloneSatellite = (()=>{
     let cache=new Map(),lastBasin,legendMode=0;
     const mix=(a,b,t)=>a+(b-a)*t;
     const ring=(r,c,w)=>Math.exp(-Math.pow((r-c)/w,2));
+    function lattice(i,j,seed){let h=(Math.imul(i,374761393)+Math.imul(j,668265263)+seed)|0;
+        h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296;}
     function noise(x,y,seed){
         const i=Math.floor(x),j=Math.floor(y),u=smooth(x-i),v=smooth(y-j);
-        return mix(mix(hash(i+':'+j+':'+seed),hash((i+1)+':'+j+':'+seed),u),
-            mix(hash(i+':'+(j+1)+':'+seed),hash((i+1)+':'+(j+1)+':'+seed),u),v);
+        return mix(mix(lattice(i,j,seed),lattice(i+1,j,seed),u),
+            mix(lattice(i,j+1,seed),lattice(i+1,j+1,seed),u),v);
     }
     function sample(p,x,y,tick){
         const d=p.data, r=Math.hypot(x,y),theta=Math.atan2(y,x);
-        const org=Number.isFinite(d.satOrganization)?clamp(d.satOrganization):
-            Number.isFinite(d.organization)?clamp(d.organization):clamp(p.maximum/120,0.25,1);
-        const seed=String(p.storm&&p.storm.id)+':'+p.basin.seed;
-        const phase=tick*0.055*p.spin+hash(seed)*tau;
+        const org=Number.isFinite(d.organization)?clamp(d.organization):
+            Number.isFinite(d.satOrganization)?clamp(d.satOrganization):clamp(p.maximum/120,0.25,1);
+        const seed=String(p.storm&&p.storm.id)+':'+String(p.storm&&p.storm.birthTime)+':'+p.basin.seed;
+        const seedNumber=hash(seed)*4294967296;
+        const phase=-tick*0.055+seedNumber/4294967296*tau;
         const sx=Number(d.satShearX)||0,sy=Number(d.satShearY)||0,shear=Math.min(1,Math.hypot(sx,sy)/8);
         const asym=1-0.65*shear*(1-Math.cos(theta-Math.atan2(sy,sx)))/2;
-        const n=noise(x/24,y/24,seed)*0.65+noise(x/8,y/8,seed)*0.35;
+        const n=noise(x/24,y/24,seedNumber)*0.65+noise(x/8,y/8,seedNumber)*0.35;
         const radius=Math.min(p.outer*0.58,850);
         const spiral=0.5+0.5*Math.cos(3*(theta*p.spin-Math.log(1+r/Math.max(12,p.rmw))*1.65-phase)+2.5*n);
         const envelope=Math.exp(-Math.pow(r/(radius*0.67),1.6));
@@ -51,7 +54,7 @@ const CycloneSatellite = (()=>{
     }
     function texture(p,tick,mode){
         const radius=Math.min(p.outer*0.58,850);
-        const key=[tick,mode,p.storm&&p.storm.id,p.maximum,p.rmw,p.outer,p.data.type,p.data.ercAge,
+        const key=[tick,mode,p.storm&&p.storm.id,p.storm&&p.storm.birthTime,p.maximum,p.rmw,p.outer,p.data.type,p.data.ercAge,
             p.data.satOrganization,p.data.organization,p.data.satShearX,p.data.satShearY].join('|');
         if(cache.has(key))return cache.get(key);
         const canvas=document.createElement('canvas');canvas.width=canvas.height=N;

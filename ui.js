@@ -1494,6 +1494,7 @@ UI.init = function(){
                 sWind = displayWindspeed(sWind);
                 let sPrsr = sData ? sData.pressure: 1031;
                 txtStr = `${sName}: ${sWind} / ${sPrsr} hPa`;
+                if(CycloneStructure.age(sData))txtStr += ` · ERC ${CycloneStructure.age(sData)}/48h`;
             }else{
                 sName = selectedStorm.getFullNameByTick("peak");
                 txtStr = sName + " - ACE: " + selectedStorm.ACE;
