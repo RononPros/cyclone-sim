@@ -358,9 +358,11 @@ UI.init = function(){
             }
             // let sub = land.getSubBasin(getMouseX(),getMouseY());
             // if(basin.subBasins[sub] instanceof SubBasin && basin.subBasins[sub].mapOutline) drawBuffer(basin.subBasins[sub].mapOutline);   // test
+            CycloneSatellite.draw(basin,viewTick);
             drawBuffer(tracks);
             drawBuffer(forecastTracks);
             drawBuffer(stormIcons);
+            CycloneSatellite.legend();
         }
     },function(){
         helpBox.hide();
@@ -1492,6 +1494,7 @@ UI.init = function(){
                 sWind = displayWindspeed(sWind);
                 let sPrsr = sData ? sData.pressure: 1031;
                 txtStr = `${sName}: ${sWind} / ${sPrsr} hPa`;
+                if(CycloneStructure.age(sData))txtStr += ` · ERC ${CycloneStructure.age(sData)}/48h`;
             }else{
                 sName = selectedStorm.getFullNameByTick("peak");
                 txtStr = sName + " - ACE: " + selectedStorm.ACE;

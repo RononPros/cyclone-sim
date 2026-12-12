@@ -63,7 +63,7 @@ const WindField = (()=>{
         const translation=motionSpeed>0?{
             east:motion.east/motionSpeed*contribution,north:motion.north/motionSpeed*contribution
         }:{east:0,north:0};
-        return {maximum,size,rmw,outer,exponent:tropical?0.5:0.45,
+        return {maximum,size,rmw,outer,erc:CycloneStructure.geometry(data),exponent:tropical?0.5:0.45,
             eye:tropical && maximum>=64?0.08:0.5,
             coord:data.coord(),storm,data,basin:data.basin,motion,translation,
             circulation:maximum-contribution,spin:data.basin.SHem?-1:1};
@@ -93,9 +93,7 @@ const WindField = (()=>{
         if(!p.maximum)return zero;
         const distance=TemperatureAdjustments.distanceKm(p.coord,coord);
         if(distance>=p.outer)return zero;
-        let fraction;
-        if(distance<=p.rmw)fraction=p.eye+(1-p.eye)*Math.pow(distance/p.rmw,0.75);
-        else fraction=Math.pow(p.rmw/distance,p.exponent);
+        let fraction=CycloneStructure.radial(p,distance);
         if(distance>p.outer*0.65){
             const q=(distance/p.outer-0.65)/0.35;
             fraction*=1-q*q*(3-2*q);

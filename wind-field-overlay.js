@@ -56,7 +56,7 @@ const CycloneWindOverlay = (()=>{
         // Refresh paused edits as well as live and historical ticks. Speeds,
         // size, position and type all matter even when model time has not moved.
         const signature=viewTick+'|'+gusts+'|'+basin.seed+'|'+profiles.map(p=>[
-            p.coord.longitude,p.coord.latitude,p.maximum,p.size,p.data.type,p.spin,p.motion.east,p.motion.north
+            p.coord.longitude,p.coord.latitude,p.maximum,p.size,p.data.type,p.spin,p.motion.east,p.motion.north,p.data.ercAge
         ].join(',')).join('|');
         if(cachedBasin!==basin || cachedLand!==land || lastSignature!==signature){
             rebuild(basin,profiles,gusts);cachedBasin=basin;cachedLand=land;lastSignature=signature;
@@ -95,7 +95,7 @@ const CycloneWindOverlay = (()=>{
         sideMenu.append(false,5,390,sideMenu.width-10,25,function(s){
             s.button('Field values: '+(simSettings.windFieldGusts?'Gusts':'Wind'),false,14);
         },function(){simSettings.setWindFieldGusts('toggle');});
-        sideMenu.append(false,5,426,sideMenu.width-10,28,function(){
+        sideMenu.append(false,5,452,sideMenu.width-10,24,function(){
             noStroke();fill(COLORS.UI.text);textSize(11);textStyle(NORMAL);textAlign(CENTER,TOP);
             text('Display only — winds and impacts continue',this.width/2,0);
         },false);

@@ -1,6 +1,26 @@
 # cyclone-sim
 A p5.js tropical cyclone simulation game
 
+Raptor Mod 0.25.0 adds **synthetic satellite and radar imagery** and **eyewall replacement cycles**.
+
+Menu → Satellite cycles Off, Visible, Infrared, Radar and Microwave. These are
+procedural game illustrations, not real satellite observations, retrieved cloud
+heights or physical radar calculations. The imagery uses shared eyewall geometry,
+storm intensity, organization, shear direction, hemisphere and deterministic
+cloud texture. It follows the live or historical view without advancing time or
+random streams. Older advisories use approximate structure. The display is off
+by default and remembered in settings. Turn off wind shading for a clear view.
+
+Established tropical cyclones at or above 100 kt may begin a seeded 48-hour ERC
+after at least 12 favorable hours. A second wind maximum forms, the inner eyewall
+weakens, and the outer ring takes over. The cycle briefly limits intensity,
+then expands the persistent wind-size factor by 55% (bounded to its existing
+range). Severe land exposure, weakening or loss of tropical structure can abort
+a cycle. A cooldown prevents immediate repetition. The same radial profile feeds
+wind shading, cities and hourly impacts. Active state and six-hour advisory
+structure are saved; old saves default to no ERC. These rates are tunable game
+approximations, not a calibrated prediction of real ERC occurrence.
+
 Raptor Mod 0.24.1 eases Pacific environmental shear by another 20% in the
 8–26° tropical belt, with more relief through the subtropical transition.
 Normal and Calm inherit this balance; the correction fades out at 45°.

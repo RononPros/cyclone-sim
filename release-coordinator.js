@@ -2,8 +2,9 @@
 // Loaded last so older feature modules cannot accidentally downgrade the visible
 // build marker or hide newer changelog entries when they register themselves.
 (function(){
-    const BUILD = '0.24.1';
-    const BUILD_DATE = '25 Oct 2026';
+    const BUILD = '0.25.0';
+    const BUILD_DATE = '12 Dec 2026';
+    const DATE_OCT_25 = '25 Oct 2026';
     const DATE_OCT_24 = '24 Oct 2026';
     const DATE_OCT_23 = '23 Oct 2026';
     const DATE_SEP_9 = '9 Sep 2026';
@@ -16,6 +17,15 @@
             build: BUILD,
             date: BUILD_DATE,
             changes: [
+                'Added synthetic visible, infrared, radar and microwave views using storm organization, shear and shared eyewall geometry. Menu → Satellite cycles modes.',
+                'Added hourly seeded eyewall replacement in established intense tropical cyclones: formation, weakening, two wind maxima, consolidation and a wider final core.',
+                'ERC state and advisory structure persist; older observations use single-eyewall geometry and estimated cloud structure.'
+            ]
+        },
+        {
+            build: '0.24.1',
+            date: DATE_OCT_25,
+            changes: [
                 'Reduced Eastern and Western Pacific tropical-belt environmental shear by another 20% from the previous tuning in Normal mode.',
                 'Retained more shear relief through 26-45 degrees latitude for a gentler subtropical transition; the correction still fades out completely at 45 degrees.',
                 'Calm inherits the gentler Pacific shear before its existing 10% penalty. Shear direction, storm steering, seasonal variability and other basin values are retained.',
@@ -24,7 +34,7 @@
         },
         {
             build: '0.24.0',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Added estimated short wind gusts to city readings and background weather, calculated from the actual local sustained wind after terrain and directional shelter.',
                 'Gust factors vary smoothly with location, basin seed and simulated time, using a coarse land/water exposure assumption; pausing, drawing and reloading do not randomize the result.',
@@ -37,7 +47,7 @@
         },
         {
             build: '0.23.0',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Retuned Atlantic steering so Gulf of Mexico storms can turn north and northeast as the western edge of the subtropical ridge retreats.',
                 'The Bermuda/Azores ridge now varies with basin seed as well as season and time; westward-extending ridge patterns still support westward tracks.',
@@ -49,7 +59,7 @@
         },
         {
             build: '0.22.0',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Fixed high-intensity outer winds flattening as a shrinking eyewall cancelled rising peak winds. Core contraction now stops above 200 km/h while independent storm sizes remain.',
                 'Added motion-driven asymmetric cyclone winds with hemisphere-aware circulation and a modest inward flow angle. The stronger and wider side rotates with the storm heading.',
@@ -62,7 +72,7 @@
         },
         {
             build: '0.21.1',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Reduced the local surface-wind penalty near sea level from about 18% to 5%.',
                 'Made the elevation penalty grow more gently across lowlands and hills, with the highest-terrain reduction eased from 42.6% to 35%.',
@@ -71,7 +81,7 @@
         },
         {
             build: '0.21.0',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Reduced visible city density in China with wider display spacing, retaining city histories and the existing exposure grid.',
                 'Broadened cyclone outer wind fields with slower radial decay and a more distant smooth cutoff, while retaining peak wind and eyewall radius.',
@@ -83,7 +93,7 @@
         },
         {
             build: '0.20.0',
-            date: BUILD_DATE,
+            date: DATE_OCT_25,
             changes: [
                 'Added permanent city dots with estimated local sustained wind numbers in the selected wind unit; city names appear only in their detail cards.',
                 'Added a seeded, seasonal background surface-wind field so cities show ordinary weather between cyclones; stronger local cyclone winds take over without adding scalar wind speeds.',
