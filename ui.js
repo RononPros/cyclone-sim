@@ -358,9 +358,11 @@ UI.init = function(){
             }
             // let sub = land.getSubBasin(getMouseX(),getMouseY());
             // if(basin.subBasins[sub] instanceof SubBasin && basin.subBasins[sub].mapOutline) drawBuffer(basin.subBasins[sub].mapOutline);   // test
+            CycloneSatellite.draw(basin,viewTick);
             drawBuffer(tracks);
             drawBuffer(forecastTracks);
             drawBuffer(stormIcons);
+            CycloneSatellite.legend();
         }
     },function(){
         helpBox.hide();

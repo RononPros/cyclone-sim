@@ -863,6 +863,8 @@ class StormData{
         let pressure = [];
         let windSpeed = [];
         let windSize = [];
+        const structureKeys=['ercAge','satOrganization','satShearX','satShearY'];
+        const structure=Object.fromEntries(structureKeys.map(k=>[k,[]]));
         let windMotionEast = [],windMotionNorth = [];
         let type = [];
         for(let d of arr){
@@ -875,6 +877,7 @@ class StormData{
                 windSize.push(Number.isFinite(d.windSize)?d.windSize:0);
                 windMotionEast.push(Number.isFinite(d.windMotionEast)?d.windMotionEast:NaN);
                 windMotionNorth.push(Number.isFinite(d.windMotionNorth)?d.windMotionNorth:NaN);
+                for(const k of structureKeys)structure[k].push(Number.isFinite(d[k])?d[k]:NaN);
                 type.push(d.type);
             }
         }
@@ -885,6 +888,7 @@ class StormData{
         obj.windSize = new Float32Array(windSize);
         obj.windMotionEast = new Float32Array(windMotionEast);
         obj.windMotionNorth = new Float32Array(windMotionNorth);
+        for(const k of structureKeys)obj[k]=new Float32Array(structure[k]);
         obj.type = new Uint8ClampedArray(type);
         return obj;
     }
@@ -915,7 +919,7 @@ class StormData{
                 for(let i=0;i<x.length;i++){
                     arr[i] = new StormData(basin,x[i],y[i],pressure[i],windSpeed[i],type[i]);
                     arr[i].windSize = obj.windSize && obj.windSize[i];
-                    for(const key of ['windMotionEast','windMotionNorth'])
+                    for(const key of ['windMotionEast','windMotionNorth','ercAge','satOrganization','satShearX','satShearY'])
                         if(obj[key] && Number.isFinite(obj[key][i]))arr[i][key]=obj[key][i];
                 }
                 return arr;
@@ -1088,11 +1092,13 @@ class ActiveSystem extends StormData{
         this.pos.add(this.steering);
         WindField.recordMotion(this,previousWindCoord);
 
+        const beforeERCWind=this.windSpeed,beforeERCPressure=this.pressure;
         if(STORM_ALGORITHM[basin.actMode].core)
             STORM_ALGORITHM[basin.actMode].core(this,u);
         else
             STORM_ALGORITHM.defaults.core(this,u);
 
+        CycloneStructure.advance(this,u,beforeERCWind,beforeERCPressure);
         if(STORM_ALGORITHM[basin.actMode].typeDetermination)
             STORM_ALGORITHM[basin.actMode].typeDetermination(this,u);
         else
@@ -1209,6 +1215,7 @@ class ActiveSystem extends StormData{
         let ty = this.type;
         let adv = new StormData(this.basin,x,y,p,w,ty);
         adv.windSize = WindField.ensure(this);
+        CycloneStructure.copyAdvisory(this,adv);
         const motion=WindField.motionFor(this,this.fetchStorm());
         adv.windMotionEast=motion.east;adv.windMotionNorth=motion.north;
         this.fetchStorm().updateStats(adv);
